@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PET-FCE Blended English Language Test Paper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Global Typography and Red/White Academic Theme */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #fffafaf5; /* Very soft warm white/red tint */
+            color: #7f1d1d; /* Tailwind red-900 */
+        }
+        
+        /* Custom UI Elements */
+        .academic-input {
+            border: none;
+            border-bottom: 2px solid #991b1b; /* red-800 */
+            background-color: transparent;
+            padding: 0.25rem 0.5rem;
+            color: #7f1d1d;
+            outline: none;
+            transition: all 0.2s;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .academic-input:focus {
+            border-bottom-color: #dc2626; /* red-600 */
+            background-color: #fef2f2; /* red-50 */
+        }
+        
+        .part-header {
+            background-color: #7f1d1d; /* red-900 */
+            color: white;
+            padding: 0.75rem 1rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 0.25rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(127, 29, 29, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header {
+            border-bottom: 3px double #991b1b;
+            color: #7f1d1d;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 3.5rem;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .reading-box {
+            background-color: white;
+            border: 1px solid #fecaca; /* red-200 */
+            border-left: 6px solid #991b1b; /* red-800 */
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* Radio Button Styling */
+        input[type="radio"] {
+            accent-color: #991b1b;
+            transform: scale(1.2);
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+        
+        .radio-label {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: background-color 0.2s;
+        }
+        .radio-label:hover {
+            background-color: #fef2f2;
+        }
+
+        .textarea-academic {
+            width: 100%;
+            border: 2px solid #fca5a5;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            background-color: #fdfdfd;
+            resize: vertical;
+        }
+        .textarea-academic:focus {
+            outline: none;
+            border-color: #991b1b;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
+
+        /* Print formatting */
+        @media print {
+            #timer-container, #submit-btn, #download-btn-wrapper { display: none !important; }
+            body { background-color: white; color: black; }
+            .shadow-xl, .shadow-2xl { box-shadow: none !important; border: 1px solid #ccc; }
+            .part-header { background-color: #eee !important; color: black !important; border: 1px solid black; }
+            .reading-box { border-left: 2px solid black; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen py-8 px-4">
+
+    <!-- Sticky Timer -->
+    <div id="timer-container" class="fixed top-4 right-4 bg-red-900 text-white px-6 py-3 rounded-full shadow-lg border-2 border-white z-50 flex items-center space-x-2 transition-colors duration-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="timer" class="text-xl font-bold tracking-widest">45:00</span>
+    </div>
+
+    <!-- Main Test Container -->
+    <div id="test-view" class="max-w-5xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden border border-red-200">
+        
+        <!-- Header Section -->
+        <header class="bg-white border-b-4 border-red-900 p-8 text-center relative">
+            <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-red-600 via-red-800 to-red-950"></div>
+            
+            <div class="flex justify-center mb-4 mt-2">
+                <!-- Academic Crest Graphic -->
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2"/>
+                    <path d="M50 15 L80 30 L80 70 L50 85 L20 70 L20 30 Z" fill="white"/>
+                    <text x="50" y="55" font-family="'Times New Roman', serif" font-size="30" font-weight="bold" fill="#7f1d1d" text-anchor="middle">CE</text>
+                    <path d="M35 65 L65 65" stroke="#7f1d1d" stroke-width="3"/>
+                </svg>
+            </div>
+
+            <h2 class="text-lg text-red-800 tracking-widest uppercase mb-1">Cambridge English</h2>
+            <h1 class="text-4xl font-extrabold text-red-950 tracking-wide uppercase mb-2">PET-FCE Blended</h1>
+            <h3 class="text-xl text-red-800 italic mb-4">English Language Test Paper</h3>
+            
+            <div class="max-w-2xl mx-auto bg-red-50 p-4 rounded-lg border border-red-200 mb-6 text-sm text-red-900 font-bold leading-relaxed shadow-inner">
+                <p>Based on Three TED ED Talks:</p>
+                <ul class="list-disc list-inside font-normal mt-2">
+                    <li>"You Are Not What You Think" - Consciousness & Energy</li>
+                    <li>"Can AI Help Us Learn?" - AI in Education</li>
+                    <li>"How Did Languages Evolve?" - Language Families</li>
+                </ul>
+            </div>
+
+            <!-- Exam Info Table -->
+            <div class="max-w-4xl mx-auto bg-red-50 rounded-lg shadow-sm border border-red-200 overflow-hidden mb-8">
+                <div class="grid grid-cols-4 bg-red-900 text-white font-bold text-sm uppercase tracking-wider">
+                    <div class="p-3 text-center border-r border-red-800">Time Allowed</div>
+                    <div class="p-3 text-center border-r border-red-800">Total Marks</div>
+                    <div class="p-3 text-center border-r border-red-800">Level</div>
+                    <div class="p-3 text-center">Format</div>
+                </div>
+                <div class="grid grid-cols-4 font-bold text-md text-red-950 bg-white items-center">
+                    <div class="p-3 text-center border-r border-red-100">45 minutes</div>
+                    <div class="p-3 text-center border-r border-red-100">50</div>
+                    <div class="p-3 text-center border-r border-red-100">B1-B2 (PET-FCE Blended)</div>
+                    <div class="p-3 text-center text-sm">3 Sections (Reading, Use of English, Writing)</div>
+                </div>
+            </div>
+
+            <!-- Candidate Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left max-w-4xl mx-auto border-t-2 border-dashed border-red-200 pt-6">
+                <div class="space-y-4">
+                    <div class="flex items-end">
+                        <label class="text-red-900 font-bold mr-3 whitespace-nowrap">Candidate Name:</label>
+                        <input type="text" id="candidateName" class="academic-input flex-grow" placeholder="Your full name">
+                    </div>
+                    <div class="flex items-end">
+                        <label class="text-red-900 font-bold mr-3 whitespace-nowrap">Candidate No.:</label>
+                        <input type="text" id="candidateNo" class="academic-input flex-grow" placeholder="E.g. 001234">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-end">
+                        <label class="text-red-900 font-bold mr-3 whitespace-nowrap">Centre No.:</label>
+                        <input type="text" id="centreNo" class="academic-input flex-grow" placeholder="E.g. TH001">
+                    </div>
+                    <div class="flex items-end">
+                        <label class="text-red-900 font-bold mr-3 whitespace-nowrap">Date:</label>
+                        <input type="date" id="candidateDate" class="academic-input flex-grow">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-left text-sm text-red-900 bg-red-50 p-5 rounded border border-red-300 shadow-inner">
+                <h4 class="font-bold uppercase mb-2 border-b border-red-200 pb-1">INSTRUCTIONS</h4>
+                <ol class="list-decimal list-inside space-y-1">
+                    <li>Answer all questions.</li>
+                    <li>Write your answers clearly in the spaces provided.</li>
+                    <li>For multiple-choice questions, select the correct letter (A, B, C, or D).</li>
+                    <li>For cloze questions, write ONE word only in each gap.</li>
+                    <li>For the writing section, write within the word limits specified.</li>
+                    <li>Dictionaries are not permitted.</li>
+                </ol>
+            </div>
+        </header>
+
+        <form id="test-form" class="p-8 space-y-12 bg-white" onsubmit="event.preventDefault(); submitTest();">
+            
+            <!-- SECTION A -->
+            <div class="section-header">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                SECTION A: READING <span class="text-lg font-normal ml-auto">| Questions 1-18 | 18 marks | 16 minutes</span>
+            </div>
+            
+            <!-- Part 1 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 1 (PET Format) - Multiple Choice</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[5 marks]</span>
+                </div>
+                <p class="italic text-lg mb-4">Read the extract below from the talk "You Are Not What You Think" and answer questions 1-5. For each question, choose the correct answer: A, B, C, or D.</p>
+                
+                <div class="reading-box bg-red-50 text-lg">
+                    <p>Three years ago was a turning point in my life because I finally had everything I thought I needed to be fulfilled, and I still had this voice in my head saying I had to do more to be happy. The more that I looked at my own suffering deeply, the more I saw it in every single person around us. We have trouble standing in lines, we are impatient with our own children. It is as if we all think the future holds the promise for our fulfillment. And I come from a scientific background, so I wanted to use that background to understand the real root and source of why there is so much suffering. And where it has led me has totally changed my views of the current scientific paradigm, but more importantly than that, it has changed my views on what it means to be a human being and to be alive.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 mt-6">
+                    <div>
+                        <p class="font-bold mb-2">1. What does the speaker describe as the "turning point" in his life?</p>
+                        <label class="radio-label"><input type="radio" name="q1" value="A"> A. He lost everything he owned.</label>
+                        <label class="radio-label"><input type="radio" name="q1" value="B"> B. He achieved fulfillment but still felt unsatisfied.</label>
+                        <label class="radio-label"><input type="radio" name="q1" value="C"> C. He discovered a new scientific theory.</label>
+                        <label class="radio-label"><input type="radio" name="q1" value="D"> D. He stopped listening to the voice in his head.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">2. According to the speaker, why do people have trouble standing in lines and feel impatient?</p>
+                        <label class="radio-label"><input type="radio" name="q2" value="A"> A. They lack discipline and self-control.</label>
+                        <label class="radio-label"><input type="radio" name="q2" value="B"> B. They are naturally aggressive creatures.</label>
+                        <label class="radio-label"><input type="radio" name="q2" value="C"> C. They believe the future will bring fulfillment.</label>
+                        <label class="radio-label"><input type="radio" name="q2" value="D"> D. They are dissatisfied with their physical surroundings.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">3. What did the speaker hope to achieve by using his scientific background?</p>
+                        <label class="radio-label"><input type="radio" name="q3" value="A"> A. To prove that suffering does not exist.</label>
+                        <label class="radio-label"><input type="radio" name="q3" value="B"> B. To understand the root cause of widespread suffering.</label>
+                        <label class="radio-label"><input type="radio" name="q3" value="C"> C. To develop a new technology for happiness.</label>
+                        <label class="radio-label"><input type="radio" name="q3" value="D"> D. To change the current educational system.</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">4. What does the phrase "this voice in my head" (line 2) most likely refer to?</p>
+                        <label class="radio-label"><input type="radio" name="q4" value="A"> A. A mental health condition.</label>
+                        <label class="radio-label"><input type="radio" name="q4" value="B"> B. The inner compulsion to seek more to feel complete.</label>
+                        <label class="radio-label"><input type="radio" name="q4" value="C"> C. The advice of a trusted friend.</label>
+                        <label class="radio-label"><input type="radio" name="q4" value="D"> D. A spiritual guide or religious teaching.</label>
+                    </div>
+                    <div class="md:col-span-2 border-t border-red-100 pt-4">
+                        <p class="font-bold mb-2">5. What was the most significant outcome of the speaker's investigation?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2">
+                            <label class="radio-label"><input type="radio" name="q5" value="A"> A. He rejected science entirely.</label>
+                            <label class="radio-label"><input type="radio" name="q5" value="B"> B. He changed his understanding of what it means to be human.</label>
+                            <label class="radio-label"><input type="radio" name="q5" value="C"> C. He developed a cure for human suffering.</label>
+                            <label class="radio-label"><input type="radio" name="q5" value="D"> D. He became a spiritual leader.</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 2 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 2 (FCE Format) - Multiple Matching</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[5 marks]</span>
+                </div>
+                <p class="italic mb-4 text-lg">You will read an extract from the talk "Can AI Help Us Learn?" The extract is divided into sections labelled A-E. For questions 6-10, choose the correct section (A-E) that matches each statement. You may choose any section more than once.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Sections -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-white border border-red-200 p-4 rounded shadow-sm flex gap-4">
+                            <div class="font-bold text-2xl text-red-900 w-8 flex-shrink-0 text-center">A</div>
+                            <p class="text-md">The biggest revolution AI is bringing to education is not that it is going to make math more fun for you, or explain Shakespeare like you are five years old. The biggest revolution AI is bringing to education is that it is highlighting the systems failed incentives. Because why should anybody study when we have told them the whole time that all that matters at the end is not the process, it is the A plus?</p>
+                        </div>
+                        <div class="bg-red-50 border border-red-200 p-4 rounded shadow-sm flex gap-4">
+                            <div class="font-bold text-2xl text-red-900 w-8 flex-shrink-0 text-center">B</div>
+                            <p class="text-md">Education is not learning. Education is a construct, something we as a society put our kids through. It is a system. But learning is a skill, a very human skill. And when we do it correctly, magical things can happen. We can motivate people to become their best selves. We can motivate people to work together and to contribute to society in the ways that we need to most.</p>
+                        </div>
+                        <div class="bg-white border border-red-200 p-4 rounded shadow-sm flex gap-4">
+                            <div class="font-bold text-2xl text-red-900 w-8 flex-shrink-0 text-center">C</div>
+                            <p class="text-md">In this particular question, I asked, how can I price my business? And that first result is from the BDC, an extremely reputable source. But it is telling me how to price the business itself, not the services of my business. It did not understand the query. Now on ChatGPT, if you type in how should I price my business? It actually understands the query better, but amongst that is a lot of baseless advice with no sources.</p>
+                        </div>
+                        <div class="bg-red-50 border border-red-200 p-4 rounded shadow-sm flex gap-4">
+                            <div class="font-bold text-2xl text-red-900 w-8 flex-shrink-0 text-center">D</div>
+                            <p class="text-md">The student is participating in what is called cognitive offloading. They are effectively relinquishing their cognitive powers to a machine. And you can do this with people too. We do it with Google when we click on the first result without looking at anything else. The problem is how this is being understood. At NYU, a professor changed their assessment so that it could be harder for kids to use ChatGPT, and the student replied that he is interfering with the student's learning style. ChatGPT is not a learning style.</p>
+                        </div>
+                        <div class="bg-white border border-red-200 p-4 rounded shadow-sm flex gap-4">
+                            <div class="font-bold text-2xl text-red-900 w-8 flex-shrink-0 text-center">E</div>
+                            <p class="text-md">The same author wrote a beautiful paper called What Copilot Becomes Autopilot. And he says the risk of moving to autopilot is an even greater challenge than the more commonly discussed issue of AI hallucinations or factual errors, because the more pernicious outcome is that generative AI becomes complicit in intellectual de-skilling and the atrophy of human critical thinking faculties.</p>
+                        </div>
+                    </div>
+
+                    <!-- Matching -->
+                    <div class="lg:col-span-5">
+                        <table class="w-full text-left border-collapse border-2 border-red-900 shadow-md">
+                            <thead class="bg-red-900 text-white">
+                                <tr>
+                                    <th class="border border-red-900 p-3 text-center w-12">No.</th>
+                                    <th class="border border-red-900 p-3">Statement</th>
+                                    <th class="border border-red-900 p-3 text-center w-24">Section</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white text-md">
+                                <tr>
+                                    <td class="border border-red-200 p-3 font-bold text-center">6</td>
+                                    <td class="border border-red-200 p-3">This section distinguishes between a social system and an individual capability.</td>
+                                    <td class="border border-red-200 p-3"><select name="q6" class="w-full academic-input text-center font-bold text-lg p-1 bg-red-50"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></td>
+                                </tr>
+                                <tr class="bg-red-50">
+                                    <td class="border border-red-200 p-3 font-bold text-center">7</td>
+                                    <td class="border border-red-200 p-3">This section describes a phenomenon where a student surrendered their thinking to a machine.</td>
+                                    <td class="border border-red-200 p-3"><select name="q7" class="w-full academic-input text-center font-bold text-lg p-1 bg-white"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-red-200 p-3 font-bold text-center">8</td>
+                                    <td class="border border-red-200 p-3">This section suggests AI reveals a fundamental flaw in how achievement is measured.</td>
+                                    <td class="border border-red-200 p-3"><select name="q8" class="w-full academic-input text-center font-bold text-lg p-1 bg-red-50"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></td>
+                                </tr>
+                                <tr class="bg-red-50">
+                                    <td class="border border-red-200 p-3 font-bold text-center">9</td>
+                                    <td class="border border-red-200 p-3">This section warns of a risk more dangerous than AI making factual mistakes.</td>
+                                    <td class="border border-red-200 p-3"><select name="q9" class="w-full academic-input text-center font-bold text-lg p-1 bg-white"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-red-200 p-3 font-bold text-center">10</td>
+                                    <td class="border border-red-200 p-3">This section illustrates how an AI tool can misinterpret a query despite being reputable.</td>
+                                    <td class="border border-red-200 p-3"><select name="q10" class="w-full academic-input text-center font-bold text-lg p-1 bg-red-50"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 3 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 3 (PET-FCE Blended) - True/False/Not Stated</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[6 marks]</span>
+                </div>
+                <p class="italic mb-4 text-lg">Read the extract below from the talk "How Did Languages Evolve?" For questions 11-16, decide whether each statement is True (T), False (F), or Not Stated (NS) according to the text. Then write a brief justification from the text for your answer.</p>
+
+                <div class="reading-box bg-white text-lg">
+                    <p>In the early days of human migration, the world was much less populated. Groups of people that shared a single language and culture often split into smaller tribes, going separate ways in search of fresh game and fertile land. As they migrated and settled in new places, they became isolated from one another and developed in different ways. Centuries of living in different conditions, eating different food and encountering different neighbors turned similar dialects with varied pronunciation and vocabulary into radically different languages, continuing to divide as populations grew and spread out further. Like genealogists, modern linguists try to map this process by tracing multiple languages back as far as they can to their common ancestor, or protolanguage. A group of all languages related in this way is called a language family, which can contain many branches and sub-families.</p>
+                </div>
+
+                <div class="space-y-6 mt-6">
+                    <!-- Q11-16 Structure -->
+                    <div class="bg-red-50 border border-red-200 p-4 rounded shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                            <p class="font-bold text-lg">11. Early human groups split primarily because of conflicts over territory.</p>
+                            <div class="flex gap-4 font-bold">
+                                <label><input type="radio" name="q11" value="T"> T</label>
+                                <label><input type="radio" name="q11" value="F"> F</label>
+                                <label><input type="radio" name="q11" value="NS"> NS</label>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold italic text-red-800">Justification:</span>
+                            <input type="text" name="j11" class="academic-input w-full bg-white" placeholder="Quote from text...">
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-red-200 p-4 rounded shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                            <p class="font-bold text-lg">12. Isolation was the main reason why dialects eventually became different languages.</p>
+                            <div class="flex gap-4 font-bold">
+                                <label><input type="radio" name="q12" value="T"> T</label>
+                                <label><input type="radio" name="q12" value="F"> F</label>
+                                <label><input type="radio" name="q12" value="NS"> NS</label>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold italic text-red-800">Justification:</span>
+                            <input type="text" name="j12" class="academic-input w-full bg-red-50" placeholder="Quote from text...">
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 border border-red-200 p-4 rounded shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                            <p class="font-bold text-lg">13. Language families can only contain two or three branches.</p>
+                            <div class="flex gap-4 font-bold">
+                                <label><input type="radio" name="q13" value="T"> T</label>
+                                <label><input type="radio" name="q13" value="F"> F</label>
+                                <label><input type="radio" name="q13" value="NS"> NS</label>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold italic text-red-800">Justification:</span>
+                            <input type="text" name="j13" class="academic-input w-full bg-white" placeholder="Quote from text...">
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-red-200 p-4 rounded shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                            <p class="font-bold text-lg">14. Modern linguists have successfully traced all languages to a single protolanguage.</p>
+                            <div class="flex gap-4 font-bold">
+                                <label><input type="radio" name="q14" value="T"> T</label>
+                                <label><input type="radio" name="q14" value="F"> F</label>
+                                <label><input type="radio" name="q14" value="NS"> NS</label>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold italic text-red-800">Justification:</span>
+                            <input type="text" name="j14" class="academic-input w-full bg-red-50" placeholder="Quote from text...">
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 border border-red-200 p-4 rounded shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                            <p class="font-bold text-lg">15. The development of different languages was influenced by the food people ate.</p>
+                            <div class="flex gap-4 font-bold">
+                                <label><input type="radio" name="q15" value="T"> T</label>
+                                <label><input type="radio" name="q15" value="F"> F</label>
+                                <label><input type="radio" name="q15" value="NS"> NS</label>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold italic text-red-800">Justification:</span>
+                            <input type="text" name="j15" class="academic-input w-full bg-white" placeholder="Quote from text...">
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-red-200 p-4 rounded shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                            <p class="font-bold text-lg">16. All dialects that exist today will eventually become separate languages.</p>
+                            <div class="flex gap-4 font-bold">
+                                <label><input type="radio" name="q16" value="T"> T</label>
+                                <label><input type="radio" name="q16" value="F"> F</label>
+                                <label><input type="radio" name="q16" value="NS"> NS</label>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold italic text-red-800">Justification:</span>
+                            <input type="text" name="j16" class="academic-input w-full bg-red-50" placeholder="Quote from text...">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 4 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 4 (FCE Format) - Sentence Completion</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[2 marks]</span>
+                </div>
+                <p class="italic mb-4 text-lg">Complete the following sentences based on your understanding of all three talks. Write ONE word only in each gap.</p>
+                
+                <div class="bg-white border-2 border-dashed border-red-300 p-6 rounded-lg shadow-sm font-sans space-y-6 text-lg">
+                    <p><strong>17.</strong> The speaker in the first talk describes the human mind as a thought-generating <input type="text" name="q17" class="academic-input w-40 text-center font-bold" autocomplete="off"> that makes predictions about the future.</p>
+                    <p><strong>18.</strong> According to the third talk, grammar and syntax are a more <input type="text" name="q18" class="academic-input w-40 text-center font-bold" autocomplete="off"> guide than similar-sounding words for determining whether languages are related.</p>
+                </div>
+            </section>
+
+            <!-- SECTION B -->
+            <div class="section-header">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                SECTION B: USE OF ENGLISH <span class="text-lg font-normal ml-auto">| Questions 19-34 | 14 marks | 13 minutes</span>
+            </div>
+
+            <!-- Part 5 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 5 (FCE Format) - Multiple-Choice Cloze</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[6 marks]</span>
+                </div>
+                <p class="italic text-lg mb-4">Read the text below about the talk "You Are Not What You Think." Choose the correct word for each gap from the options A, B, C, or D. There is an example (0) at the beginning.</p>
+                
+                <div class="reading-box bg-red-50 text-lg leading-loose">
+                    <p>The speaker explains that when you look at a human being up close, you see cells, and when you look at those cells even closer, you see atoms. But when you look at those atoms really up close, they <strong>(0) <span class="border-b border-gray-400 w-12 inline-block text-center italic text-red-800">fade</span></strong> away, and all you see is energy. He <strong>(19)</strong> <select name="q19" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> that 13.7 billion years ago, at the Big Bang, everything in the entire universe was one infinitesimal, undifferentiated, pure energy. The question he poses is why we do not <strong>(20)</strong> <select name="q20" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> this reality in our daily lives. He believes the reason is that we are so <strong>(21)</strong> <select name="q21" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> by the human levels of our experience that we fail to notice what is always sitting beneath. The mind, he argues, is a thought-generating <strong>(22)</strong> <select name="q22" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> that compulsively makes predictions about the future. This powerful tool has become so dominant that we have no <strong>(23)</strong> <select name="q23" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> over it, and this creates an entirely new class of human suffering, including emotions like jealousy, regret, and <strong>(24)</strong> <select name="q24" class="academic-input bg-white font-bold"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select> about the future, which no other organism can feel.</p>
+                </div>
+
+                <div class="bg-white border border-red-200 rounded p-4 shadow-sm mt-6">
+                    <p class="font-bold text-red-900 border-b border-red-200 pb-2 mb-4">Example: 0 &nbsp;&nbsp; A) vanish &nbsp; B) disappear &nbsp; C) <span class="bg-red-100 px-1 rounded">fade</span> &nbsp; D) melt</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-2 border-l-4 border-red-800 bg-red-50"><strong>19.</strong> A) states &nbsp; B) claims &nbsp; C) argues &nbsp; D) mentions</div>
+                        <div class="p-2 border-l-4 border-red-800 bg-red-50"><strong>20.</strong> A) sense &nbsp; B) feel &nbsp; C) touch &nbsp; D) observe</div>
+                        <div class="p-2 border-l-4 border-red-800 bg-white"><strong>21.</strong> A) attracted &nbsp; B) distracted &nbsp; C) attached &nbsp; D) disturbed</div>
+                        <div class="p-2 border-l-4 border-red-800 bg-white"><strong>22.</strong> A) machine &nbsp; B) engine &nbsp; C) tool &nbsp; D) system</div>
+                        <div class="p-2 border-l-4 border-red-800 bg-red-50"><strong>23.</strong> A) power &nbsp; B) authority &nbsp; C) control &nbsp; D) command</div>
+                        <div class="p-2 border-l-4 border-red-800 bg-red-50"><strong>24.</strong> A) worry &nbsp; B) anxiety &nbsp; C) fear &nbsp; D) concern</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 6 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 6 (FCE Format) - Open Cloze</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[6 marks]</span>
+                </div>
+                <p class="italic mb-4 text-lg">Read the text below about the talk "Can AI Help Us Learn?" Think of the word which best fits each gap. Write only ONE word in each gap. There is an example (0) at the beginning.</p>
+                
+                <div class="reading-box text-lg leading-loose">
+                    <p>The speaker argues that the biggest revolution AI is bringing to education is <strong>(0) <span class="border-b border-gray-400 w-12 inline-block text-center italic text-red-800">that</span></strong> it highlights the system's failed incentives. Students are being told that all <strong>(25)</strong> <input type="text" name="q25" class="academic-input w-24 text-center font-bold" autocomplete="off"> matters at the end is the grade, not the learning process itself. The speaker distinguishes <strong>(26)</strong> <input type="text" name="q26" class="academic-input w-24 text-center font-bold" autocomplete="off"> education and learning: education is a social construct, <strong>(27)</strong> <input type="text" name="q27" class="academic-input w-24 text-center font-bold" autocomplete="off"> learning is a very human skill. When students use ChatGPT to answer questions without critical engagement, they are engaging in cognitive <strong>(28)</strong> <input type="text" name="q28" class="academic-input w-32 text-center font-bold" autocomplete="off">, effectively giving up their own thinking abilities. The speaker warns that <strong>(29)</strong> <input type="text" name="q29" class="academic-input w-24 text-center font-bold" autocomplete="off"> the problem of AI hallucinations is well known, the greater danger is that AI becomes complicit in intellectual de-skilling. The solution, he suggests, must involve <strong>(30)</strong> <input type="text" name="q30" class="academic-input w-24 text-center font-bold" autocomplete="off"> individual responsibility and systemic regulation working together.</p>
+                </div>
+            </section>
+
+            <!-- Part 7 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 7 (FCE Format) - Word Formation</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[4 marks]</span>
+                </div>
+                <p class="italic mb-4 text-lg">Read the text below about the talk "How Did Languages Evolve?" Use the word given in capitals at the end of some lines to form a word that fits in the gap in the same line. There is an example (0) at the beginning.</p>
+
+                <table class="w-full text-left border-collapse border-2 border-red-900 shadow-sm bg-white mt-6">
+                    <thead class="bg-red-900 text-white">
+                        <tr>
+                            <th class="border border-red-900 p-3 w-12 text-center">No.</th>
+                            <th class="border border-red-900 p-3">Text</th>
+                            <th class="border border-red-900 p-3 w-40 text-center">Root Word</th>
+                            <th class="border border-red-900 p-3 w-48 text-center">Your Answer</th>
+                        </tr>
+                    </thead>
+                    <tbody class="leading-loose text-lg">
+                        <tr>
+                            <td class="border border-red-200 p-3 font-bold text-center italic">0</td>
+                            <td class="border border-red-200 p-3 text-gray-700">In the early days of human migration, groups that shared a single language and culture often split into smaller tribes, going separate ways in search of fresh game and <span class="border-b border-gray-400 font-bold italic text-red-800 px-2">fertile</span> land.</td>
+                            <td class="border border-red-200 p-3 text-center font-bold tracking-wider text-red-800 italic bg-red-50">FERTILITY</td>
+                            <td class="border border-red-200 p-3 text-center italic text-gray-500">Example</td>
+                        </tr>
+                        <tr class="bg-red-50">
+                            <td class="border border-red-200 p-3 font-bold text-center">31</td>
+                            <td class="border border-red-200 p-3">As they migrated and settled in new places, they became <span class="inline-block w-8 border-b border-gray-400"></span> from one another and developed in different ways.</td>
+                            <td class="border border-red-200 p-3 text-center font-bold tracking-wider text-red-800 italic bg-white">ISOLATE</td>
+                            <td class="border border-red-200 p-3 text-center"><input type="text" name="q31" class="academic-input w-full font-bold text-center bg-white" autocomplete="off"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-red-200 p-3 font-bold text-center">32</td>
+                            <td class="border border-red-200 p-3">Centuries of living in different conditions turned similar dialects with varied <span class="inline-block w-8 border-b border-gray-400"></span> and vocabulary into radically different languages.</td>
+                            <td class="border border-red-200 p-3 text-center font-bold tracking-wider text-red-800 italic bg-red-50">PRONOUNCE</td>
+                            <td class="border border-red-200 p-3 text-center"><input type="text" name="q32" class="academic-input w-full font-bold text-center" autocomplete="off"></td>
+                        </tr>
+                        <tr class="bg-red-50">
+                            <td class="border border-red-200 p-3 font-bold text-center">33</td>
+                            <td class="border border-red-200 p-3">Linguists can determine relationships by looking for regular patterns of sound changes and <span class="inline-block w-8 border-b border-gray-400"></span> between languages.</td>
+                            <td class="border border-red-200 p-3 text-center font-bold tracking-wider text-red-800 italic bg-white">CORRESPOND</td>
+                            <td class="border border-red-200 p-3 text-center"><input type="text" name="q33" class="academic-input w-full font-bold text-center bg-white" autocomplete="off"></td>
+                        </tr>
+                        <tr>
+                            <td class="border border-red-200 p-3 font-bold text-center">34</td>
+                            <td class="border border-red-200 p-3">The <span class="inline-block w-8 border-b border-gray-400"></span> of major language families represents the limit at which relationships can be established with reasonable certainty.</td>
+                            <td class="border border-red-200 p-3 text-center font-bold tracking-wider text-red-800 italic bg-red-50">DIVIDE</td>
+                            <td class="border border-red-200 p-3 text-center"><input type="text" name="q34" class="academic-input w-full font-bold text-center" autocomplete="off"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- SECTION C -->
+            <div class="section-header">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                SECTION C: WRITING <span class="text-lg font-normal ml-auto">| Questions 35-36 | 18 marks | 16 minutes</span>
+            </div>
+            
+            <!-- Part 8 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 8 (FCE Format) - Compulsory Essay</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[10 marks]</span>
+                </div>
+                
+                <div class="bg-red-50 p-6 rounded border border-red-200 mb-4 shadow-sm text-lg">
+                    <p class="mb-4">You have listened to three TED ED talks exploring different aspects of human experience: the nature of consciousness and identity, the impact of artificial intelligence on learning, and the evolution of languages. Write an essay discussing the following topic:</p>
+                    <p class="font-bold text-center text-xl italic text-red-900 border-t border-b border-red-300 py-3 my-4">"Technology and self-awareness are two forces shaping human understanding."</p>
+                    <p class="mb-2">In your essay, you should:</p>
+                    <ul class="list-disc list-inside space-y-1 mb-4 ml-4">
+                        <li>Explain how the speaker in "You Are Not What You Think" suggests we can become more self-aware beyond our ordinary human experience.</li>
+                        <li>Discuss the risks and benefits of AI in education as presented in "Can AI Help Us Learn?"</li>
+                        <li>Give your own opinion on whether technology helps or hinders our understanding of ourselves.</li>
+                    </ul>
+                    <p class="font-bold">Write your answer in 140-190 words in an appropriate style.</p>
+                </div>
+                
+                <textarea id="essay_response" class="textarea-academic h-64" placeholder="Your essay..."></textarea>
+            </section>
+
+            <!-- Part 9 -->
+            <section>
+                <div class="part-header">
+                    <span>Part 9 (PET Format) - Choice Writing</span>
+                    <span class="text-sm font-normal bg-red-950 px-3 py-1 rounded">[8 marks]</span>
+                </div>
+                <p class="italic text-lg mb-4">Write an answer to <strong>ONE</strong> of the questions below. Write your answer in 100-160 words in an appropriate style.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-white p-5 rounded border border-red-200 shadow-sm">
+                        <p class="font-bold text-red-900 border-b border-red-200 pb-2 mb-3">Choice A: Informal Email</p>
+                        <p class="text-sm">An English-speaking friend has written to you asking about the talk "Can AI Help Us Learn?" They want to know whether AI tools like ChatGPT are good for students. Write an email giving your opinion and explaining two reasons why you think AI is helpful or harmful.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded border border-red-200 shadow-sm">
+                        <p class="font-bold text-red-900 border-b border-red-200 pb-2 mb-3">Choice B: Article</p>
+                        <p class="text-sm">You have seen this notice: "We are looking for articles about how human beings connect with each other across cultures. Write an article discussing how language shapes the way we understand the world and other people."</p>
+                    </div>
+                    <div class="bg-white p-5 rounded border border-red-200 shadow-sm">
+                        <p class="font-bold text-red-900 border-b border-red-200 pb-2 mb-3">Choice C: Report</p>
+                        <p class="text-sm">Your school has organised talks on "The Future of Human Consciousness." Write a report summarising key ideas from "You Are Not What You Think," including the theory about consciousness and energy, and your evaluation.</p>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="font-bold text-red-900 mr-4">My choice:</label>
+                    <select id="choice_selection" class="academic-input bg-red-50 p-2 font-bold text-lg">
+                        <option value="Choice A">Choice A (Email)</option>
+                        <option value="Choice B">Choice B (Article)</option>
+                        <option value="Choice C">Choice C (Report)</option>
+                    </select>
+                </div>
+                
+                <textarea id="choice_response" class="textarea-academic h-48" placeholder="Your writing..."></textarea>
+            </section>
+
+            <!-- Marks Summary Table -->
+            <div class="max-w-2xl mx-auto mt-12 mb-8">
+                <table class="w-full text-center border-collapse border border-red-300">
+                    <thead class="bg-red-900 text-white uppercase text-sm">
+                        <tr>
+                            <th class="border border-red-800 p-2">Section</th>
+                            <th class="border border-red-800 p-2">Parts</th>
+                            <th class="border border-red-800 p-2">Time</th>
+                            <th class="border border-red-800 p-2">Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody class="font-bold bg-white">
+                        <tr>
+                            <td class="border border-red-200 p-2 text-left pl-4">A: Reading</td>
+                            <td class="border border-red-200 p-2 text-gray-600">1-4</td>
+                            <td class="border border-red-200 p-2 text-gray-600">16 min</td>
+                            <td class="border border-red-200 p-2">18</td>
+                        </tr>
+                        <tr class="bg-red-50">
+                            <td class="border border-red-200 p-2 text-left pl-4">B: Use of English</td>
+                            <td class="border border-red-200 p-2 text-gray-600">5-7</td>
+                            <td class="border border-red-200 p-2 text-gray-600">13 min</td>
+                            <td class="border border-red-200 p-2">14</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-red-200 p-2 text-left pl-4">C: Writing</td>
+                            <td class="border border-red-200 p-2 text-gray-600">8-9</td>
+                            <td class="border border-red-200 p-2 text-gray-600">16 min</td>
+                            <td class="border border-red-200 p-2">18</td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="bg-red-900 text-white font-bold text-lg">
+                        <tr>
+                            <td class="border border-red-800 p-3 text-left pl-4">TOTAL</td>
+                            <td class="border border-red-800 p-3">1-9</td>
+                            <td class="border border-red-800 p-3">45 min</td>
+                            <td class="border border-red-800 p-3">50</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Submission Area -->
+            <div class="text-center border-t-2 border-red-200 pt-8 pb-4">
+                <p class="text-red-800 italic mb-4 font-bold text-lg uppercase tracking-wide">End of Test</p>
+                <button id="submit-btn" type="submit" class="bg-red-900 hover:bg-red-950 text-white font-bold py-4 px-12 rounded shadow-xl text-xl transition-all transform hover:-translate-y-1 hover:shadow-2xl uppercase tracking-wider border-2 border-red-900">
+                    Submit Examination
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Report Container (Hidden initially) -->
+    <div id="report-view" class="max-w-5xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden mt-8 hidden border-2 border-red-900 mb-16">
+        <!-- Content gets generated via JS -->
+    </div>
+
+    <!-- Javascript Logic for Timer, Grading and Word Export -->
+    <script>
+        // Answer Key based on PDF logic extraction
+        const answerKey = {
+            q1: ["B"], q2: ["C"], q3: ["B"], q4: ["B"], q5: ["B"],
+            q6: ["B"], q7: ["D"], q8: ["A"], q9: ["E"], q10: ["C"],
+            q11: ["F", "NS"], q12: ["T"], q13: ["F"], q14: ["F", "NS"], q15: ["T"], q16: ["NS"],
+            q17: ["machine"], q18: ["reliable", "accurate", "useful", "better"],
+            q19: ["A", "B", "C"], q20: ["A", "D"], q21: ["B"], q22: ["A"], q23: ["C"], q24: ["B"],
+            q25: ["that"], q26: ["between"], q27: ["while", "whereas", "but"], q28: ["offloading"], q29: ["although", "while", "though"], q30: ["both"],
+            q31: ["isolated"], q32: ["pronunciation"], q33: ["correspondences"], q34: ["division"]
+        };
+
+        const sectionRanges = [
+            { title: "Part 1 (PET Format) - Multiple Choice", start: 1, end: 5, marks: 5 },
+            { title: "Part 2 (FCE Format) - Multiple Matching", start: 6, end: 10, marks: 5 },
+            { title: "Part 3 (PET-FCE Blended) - True/False/NS", start: 11, end: 16, marks: 6 },
+            { title: "Part 4 (FCE Format) - Sentence Completion", start: 17, end: 18, marks: 2 },
+            { title: "Part 5 (FCE Format) - Multiple-Choice Cloze", start: 19, end: 24, marks: 6 },
+            { title: "Part 6 (FCE Format) - Open Cloze", start: 25, end: 30, marks: 6 },
+            { title: "Part 7 (FCE Format) - Word Formation", start: 31, end: 34, marks: 4 }
+        ];
+
+        // Timer Logic
+        let timeRemaining = 45 * 60; // 45 minutes
+        let timerInterval;
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const timerContainer = document.getElementById('timer-container');
+            if (timeRemaining <= 300) {
+                if (timeRemaining % 2 === 0) {
+                    timerContainer.classList.replace('bg-red-900', 'bg-red-600');
+                } else {
+                    timerContainer.classList.replace('bg-red-600', 'bg-red-900');
+                }
+            }
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            }
+            timeRemaining--;
+        }
+        
+        timerInterval = setInterval(updateTimerDisplay, 1000);
+
+        function isCorrect(userAns, allowedAnswers) {
+            if(!userAns) return false;
+            const cleaned = userAns.trim().toLowerCase();
+            return allowedAnswers.some(ans => ans.toLowerCase() === cleaned);
+        }
+
+        function getFeedbackBadge(correct) {
+            return correct 
+                ? `<span style="display:inline-block; padding: 4px 8px; background-color: #f0fdf4; color: #166534; border-radius: 4px; font-weight: bold; font-family: sans-serif; font-size: 12px; border: 1px solid #22c55e;">&#10004; 1 Mark</span>` 
+                : `<span style="display:inline-block; padding: 4px 8px; background-color: #fef2f2; color: #b91c1c; border-radius: 4px; font-weight: bold; font-family: sans-serif; font-size: 12px; border: 1px solid #ef4444;">&#10008; 0 Marks</span>`;
+        }
+
+        function escapeHtml(unsafe) {
+            return (unsafe || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;").replace(/\n/g, "<br>");
+        }
+
+        // Grading Logic
+        function submitTest() {
+            clearInterval(timerInterval);
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').innerText = 'EXAMINATION SUBMITTED';
+            document.getElementById('submit-btn').classList.add('opacity-50', 'cursor-not-allowed');
+
+            const form = document.forms['test-form'];
+            let autoScore = 0;
+            const maxAutoScore = 34; // 34 objective questions
+
+            let reportHTML = `
+                <div style="font-family: 'Times New Roman', Times, serif; color: #7f1d1d; padding: 40px; background-color: #ffffff;">
+                    <div style="text-align: center; border-bottom: 4px double #7f1d1d; padding-bottom: 20px; margin-bottom: 30px;">
+                        <h2 style="font-size: 18px; margin: 0; color: #991b1b; text-transform: uppercase; letter-spacing: 2px;">Cambridge English Assessment</h2>
+                        <h1 style="font-size: 32px; margin: 10px 0; color: #7f1d1d; text-transform: uppercase;">Official Grading Report</h1>
+                        <h3 style="font-size: 16px; margin: 0; color: #991b1b; font-style: italic;">PET-FCE Blended Test Paper</h3>
+                    </div>
+                    
+                    <table style="width: 100%; margin-bottom: 30px; border-collapse: collapse; font-size: 16px;">
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid #fecaca; width: 50%;"><strong>Candidate Name:</strong> ${escapeHtml(document.getElementById('candidateName').value) || '<em>Not provided</em>'}</td>
+                            <td style="padding: 10px; border-bottom: 1px solid #fecaca; width: 50%;"><strong>Candidate No.:</strong> ${escapeHtml(document.getElementById('candidateNo').value) || '<em>Not provided</em>'}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="padding: 15px 10px; font-size: 22px; text-align: center; background-color: #fef2f2; border: 2px solid #fca5a5; margin-top: 20px; display: block;">
+                                <strong>Auto-Graded Objective Score:</strong> <span id="auto-score-placeholder" style="color: #7f1d1d; font-weight: bold;"></span><br>
+                                <span style="font-size: 14px; color: #b91c1c; font-style: italic;">* Maximum auto-graded score is 34. Final score out of 50 requires manual grading of Writing section.</span>
+                            </td>
+                        </tr>
+                    </table>
+            `;
+
+            // Process Objective Sections
+            sectionRanges.forEach(section => {
+                let sectionScore = 0;
+                
+                reportHTML += `
+                    <div style="background-color: #fff; border: 1px solid #fca5a5; margin-bottom: 25px; border-radius: 4px; overflow: hidden;">
+                        <h3 style="background-color: #7f1d1d; color: #ffffff; padding: 10px 15px; margin: 0; font-size: 16px; text-transform: uppercase;">${section.title}</h3>
+                        <table style="width: 100%; border-collapse: collapse; background-color: #ffffff;">
+                            <thead>
+                                <tr style="background-color: #fef2f2; border-bottom: 2px solid #fca5a5;">
+                                    <th style="padding: 8px; text-align: center; border-right: 1px solid #fecaca; width: 8%; color: #7f1d1d;">Q#</th>
+                                    <th style="padding: 8px; text-align: left; border-right: 1px solid #fecaca; width: 32%; color: #7f1d1d;">Your Answer</th>
+                                    <th style="padding: 8px; text-align: left; border-right: 1px solid #fecaca; width: 32%; color: #7f1d1d;">Correct Answer</th>
+                                    <th style="padding: 8px; text-align: center; width: 28%; color: #7f1d1d;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                for(let i = section.start; i <= section.end; i++) {
+                    const qName = `q${i}`;
+                    const correctAnswers = answerKey[qName];
+                    let userAnswer = "";
+                    
+                    const radioCheck = document.querySelector(`input[name="${qName}"]:checked`);
+                    if(radioCheck) {
+                        userAnswer = radioCheck.value;
+                    } else if(form.elements[qName]) {
+                        userAnswer = form.elements[qName].value.trim();
+                    }
+
+                    const correct = isCorrect(userAnswer, correctAnswers);
+                    if(correct) {
+                        sectionScore += 1;
+                        autoScore += 1;
+                    }
+
+                    const displayUserAnswer = escapeHtml(userAnswer) || '<em style="color: #9ca3af;">No Answer</em>';
+                    const displayCorrectAnswer = correctAnswers.join(' / ');
+                    const rowBg = i % 2 === 0 ? '#fafafa' : '#ffffff';
+
+                    reportHTML += `
+                        <tr style="background-color: ${rowBg}; border-bottom: 1px solid #fecaca;">
+                            <td style="padding: 10px; text-align: center; border-right: 1px solid #fecaca; font-weight: bold; color: #7f1d1d;">${i}</td>
+                            <td style="padding: 10px; border-right: 1px solid #fecaca; color: ${correct ? '#166534' : '#b91c1c'}; font-weight: ${correct ? 'bold' : 'normal'}; font-family: sans-serif;">${displayUserAnswer}</td>
+                            <td style="padding: 10px; border-right: 1px solid #fecaca; color: #166534; font-weight: bold; font-family: sans-serif;">${displayCorrectAnswer}</td>
+                            <td style="padding: 10px; text-align: center;">${getFeedbackBadge(correct)}</td>
+                        </tr>
+                    `;
+                }
+
+                reportHTML += `
+                            </tbody>
+                            <tfoot>
+                                <tr style="background-color: #fef2f2;">
+                                    <td colspan="4" style="padding: 12px; text-align: right; font-weight: bold; color: #7f1d1d; border-top: 2px solid #fca5a5;">
+                                        Section Score: ${sectionScore} / ${section.marks} Marks
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                `;
+            });
+
+            // Append subjective items (Justifications & Writing) for manual review
+            const essayText = escapeHtml(document.getElementById('essay_response').value);
+            const choiceSel = escapeHtml(document.getElementById('choice_selection').value);
+            const choiceText = escapeHtml(document.getElementById('choice_response').value);
+
+            let justificationHTML = '';
+            for(let i=11; i<=16; i++) {
+                const jText = escapeHtml(form.elements[`j${i}`]?.value) || '<em>No justification provided</em>';
+                justificationHTML += `<p><strong>Q${i}:</strong> <span style="font-family: sans-serif; color: #4b5563;">${jText}</span></p>`;
+            }
+
+            reportHTML += `
+                <div style="background-color: #fff; border: 2px dashed #991b1b; margin-bottom: 25px; border-radius: 4px; overflow: hidden;">
+                    <h3 style="background-color: #991b1b; color: #ffffff; padding: 10px 15px; margin: 0; font-size: 16px; text-transform: uppercase;">Manual Grading Required: Writing & Justifications</h3>
+                    
+                    <div style="padding: 15px; border-bottom: 1px solid #fca5a5; background-color: #fffafaf5;">
+                        <h4 style="margin: 0 0 10px 0; color: #7f1d1d; border-bottom: 1px solid #fecaca; padding-bottom: 5px;">Part 3 Justifications (Teacher Notes)</h4>
+                        <div style="background-color: #fff; padding: 10px; border: 1px solid #fecaca; font-size: 14px;">
+                            ${justificationHTML}
+                        </div>
+                        <p style="text-align: right; margin: 10px 0 0 0; font-style: italic; font-size: 12px; color: #991b1b;">* Justifications are supplementary to the T/F/NS marks.</p>
+                    </div>
+
+                    <div style="padding: 15px; border-bottom: 1px solid #fca5a5; background-color: #fffafaf5;">
+                        <h4 style="margin: 0 0 10px 0; color: #7f1d1d; border-bottom: 1px solid #fecaca; padding-bottom: 5px;">Part 8: Compulsory Essay (Out of 10 marks)</h4>
+                        <div style="background-color: #fff; padding: 15px; border: 1px solid #fecaca; min-height: 100px; font-family: 'Times New Roman', serif;">
+                            ${essayText ? essayText : '<em style="color: gray;">No response provided.</em>'}
+                        </div>
+                        <p style="text-align: right; margin: 10px 0 0 0; font-weight: bold; color: #7f1d1d; font-size: 18px;">Teacher Score: ____ / 10</p>
+                    </div>
+
+                    <div style="padding: 15px; background-color: #fffafaf5;">
+                        <h4 style="margin: 0 0 10px 0; color: #7f1d1d; border-bottom: 1px solid #fecaca; padding-bottom: 5px;">Part 9: ${choiceSel} (Out of 8 marks)</h4>
+                        <div style="background-color: #fff; padding: 15px; border: 1px solid #fecaca; min-height: 100px; font-family: 'Times New Roman', serif;">
+                            ${choiceText ? choiceText : '<em style="color: gray;">No response provided.</em>'}
+                        </div>
+                        <p style="text-align: right; margin: 10px 0 0 0; font-weight: bold; color: #7f1d1d; font-size: 18px;">Teacher Score: ____ / 8</p>
+                    </div>
+                </div>
+            `;
+
+            reportHTML = reportHTML.replace('<span id="auto-score-placeholder" style="color: #7f1d1d; font-weight: bold;"></span>', 
+                `${autoScore} / ${maxAutoScore}`
+            );
+
+            reportHTML += `
+                <div style="margin-top: 30px; text-align: center; font-style: italic; color: #7f1d1d; border-top: 1px solid #fca5a5; padding-top: 20px;">
+                    <p>*** END OF OFFICIAL REPORT ***</p>
+                </div>
+            </div>`;
+
+            // Display report
+            const reportView = document.getElementById('report-view');
+            reportView.innerHTML = reportHTML + `
+                <div class="p-8 text-center bg-red-50 border-t-4 border-red-900" id="download-btn-wrapper">
+                    <button id="download-btn" onclick="exportToDoc()" class="bg-red-800 hover:bg-red-950 text-white font-bold py-4 px-8 rounded shadow-lg inline-flex items-center transition-colors text-lg uppercase tracking-wider">
+                        <svg class="fill-current w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M13 8V2H7v6H2l8 8 8-8h-5zM0 18h20v2H0v-2z"/></svg>
+                        Download Report as Word Document
+                    </button>
+                </div>
+            `;
+            
+            window.reportSourceCode = reportHTML;
+
+            reportView.classList.remove('hidden');
+            setTimeout(() => {
+                reportView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // Export HTML to MS Word Document (.doc)
+        function exportToDoc() {
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>PET-FCE Exam Report</title></head><body>";
+            const footer = "</body></html>";
+            const sourceHTML = header + window.reportSourceCode + footer;
+            
+            const blob = new Blob(['\ufeff', sourceHTML], {
+                type: 'application/msword'
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            
+            let candidateName = document.getElementById('candidateName').value.replace(/[^a-zA-Z0-9]/g, '_');
+            if(!candidateName) candidateName = "Candidate";
+            link.download = `PET_FCE_Exam_Report_${candidateName}.doc`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
